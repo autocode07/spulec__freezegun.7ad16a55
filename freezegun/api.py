@@ -203,7 +203,7 @@ class FakeDatetime(with_metaclass(FakeDatetimeMeta, real_datetime, FakeDate)):
         if tz:
             result = tz.fromutc(now.replace(tzinfo=tz)) + datetime.timedelta(hours=cls._tz_offset())
         else:
-            result = now + datetime.timedelta(hours=cls._tz_offset())
+            result = datetime.timedelta(hours=cls._tz_offset()) + now
         return datetime_to_fakedatetime(result)
 
     def date(self):

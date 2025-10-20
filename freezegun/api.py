@@ -174,29 +174,6 @@ class FakeDatetime(with_metaclass(FakeDatetimeMeta, real_datetime, FakeDate)):
     times_to_freeze = []
     tz_offsets = []
 
-    def __new__(cls, *args, **kwargs):
-        return real_datetime.__new__(cls, *args, **kwargs)
-
-    def __add__(self, other):
-        result = real_datetime.__add__(self, other)
-        if result is NotImplemented:
-            return result
-        return datetime_to_fakedatetime(result)
-
-    def __sub__(self, other):
-        result = real_datetime.__sub__(self, other)
-        if result is NotImplemented:
-            return result
-        if isinstance(result, real_datetime):
-            return datetime_to_fakedatetime(result)
-        else:
-            return result
-
-    def astimezone(self, tz=None):
-        if tz is None:
-            tz = tzlocal()
-        return datetime_to_fakedatetime(real_datetime.astimezone(self, tz))
-
     @classmethod
     def now(cls, tz=None):
         now = cls._time_to_freeze() or real_datetime.now()
@@ -205,13 +182,6 @@ class FakeDatetime(with_metaclass(FakeDatetimeMeta, real_datetime, FakeDate)):
         else:
             result = now + datetime.timedelta(hours=cls._tz_offset())
         return datetime_to_fakedatetime(result)
-
-    def date(self):
-        return date_to_fakedate(self)
-
-    @classmethod
-    def today(cls):
-        return cls.now(tz=None)
 
     @classmethod
     def utcnow(cls):
@@ -223,9 +193,39 @@ class FakeDatetime(with_metaclass(FakeDatetimeMeta, real_datetime, FakeDate)):
         if cls.times_to_freeze:
             return cls.times_to_freeze[-1]()
 
+    def __new__(cls, *args, **kwargs):
+        return real_datetime.__new__(cls, *args, **kwargs)
+
+    def date(self):
+        return date_to_fakedate(self)
+
     @classmethod
     def _tz_offset(cls):
         return cls.tz_offsets[-1]
+
+    def __add__(self, other):
+        result = real_datetime.__add__(self, other)
+        if result is NotImplemented:
+            return result
+        return datetime_to_fakedatetime(result)
+
+    def astimezone(self, tz=None):
+        if tz is None:
+            tz = tzlocal()
+        return datetime_to_fakedatetime(real_datetime.astimezone(self, tz))
+
+    def __sub__(self, other):
+        result = real_datetime.__sub__(self, other)
+        if result is NotImplemented:
+            return result
+        if isinstance(result, real_datetime):
+            return datetime_to_fakedatetime(result)
+        else:
+            return result
+
+    @classmethod
+    def today(cls):
+        return cls.now(tz=None)
 
 FakeDatetime.min = datetime_to_fakedatetime(real_datetime.min)
 FakeDatetime.max = datetime_to_fakedatetime(real_datetime.max)

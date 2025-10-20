@@ -312,7 +312,7 @@ class FrozenDateTimeFactory(object):
         self.tick(delta=delta)
 
 
-class _freeze_time(object):
+class _freeze_time():
 
     def __init__(self, time_to_freeze_str, tz_offset, ignore, tick, as_arg):
 

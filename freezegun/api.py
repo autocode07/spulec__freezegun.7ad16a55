@@ -511,12 +511,12 @@ class _freeze_time(object):
 
     def decorate_callable(self, func):
         def wrapper(*args, **kwargs):
-            with self as time_factory:
+            with self:
                 if self.as_arg:
-                    result = func(time_factory, *args, **kwargs)
+                    freezer = self.start()
+                    return func(freezer, *args, **kwargs)
                 else:
-                    result = func(*args, **kwargs)
-            return result
+                    return func(*args, **kwargs)
         functools.update_wrapper(wrapper, func)
 
         # update_wrapper already sets __wrapped__ in Python 3.2+, this is only

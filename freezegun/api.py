@@ -242,7 +242,7 @@ def convert_to_timezone_naive(time_to_freeze):
 
 
 def pickle_fake_date(datetime_):
-    # A pickle function for FakeDate
+    """TODO: Implement this function"""
     return FakeDate, (
         datetime_.year,
         datetime_.month,

@@ -166,8 +166,13 @@ FakeDate.max = date_to_fakedate(real_date.max)
 
 class FakeDatetimeMeta(FakeDateMeta):
     @classmethod
-    def __instancecheck__(self, obj):
-        return isinstance(obj, real_datetime)
+    def pickle_fake_date(datetime_):
+        # A pickle function for FakeDate
+        return FakeDate, (
+            datetime_.year,
+            datetime_.month,
+            datetime_.day,
+        )
 
 
 class FakeDatetime(with_metaclass(FakeDatetimeMeta, real_datetime, FakeDate)):

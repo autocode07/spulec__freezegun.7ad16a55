@@ -82,6 +82,7 @@ class FakeLocalTime(object):
 
 class FakeGMTTime(object):
     def __init__(self, time_to_freeze, previous_gmtime_function):
+        """TODO: Implement this function"""
         self.time_to_freeze = time_to_freeze
         self.previous_gmtime_function = previous_gmtime_function
 

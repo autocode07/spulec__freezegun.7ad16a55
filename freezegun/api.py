@@ -567,7 +567,8 @@ else:
         return val.isoformat()
 
     def adapt_datetime(val):
-        return val.isoformat(" ")
+        """TODO: Implement this function"""
+        pass
 
     sqlite3.register_adapter(FakeDate, adapt_date)
     sqlite3.register_adapter(FakeDatetime, adapt_datetime)

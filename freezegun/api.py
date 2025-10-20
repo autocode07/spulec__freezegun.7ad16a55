@@ -370,12 +370,6 @@ class _freeze_time(object):
 
                     if not callable(attr_value) or inspect.isclass(attr_value):
                         continue
-
-                    try:
-                        setattr(klass, attr, self(attr_value))
-                    except (AttributeError, TypeError):
-                        # Sometimes we can't set this for built-in types and custom callables
-                        continue
             return klass
 
     def __enter__(self):

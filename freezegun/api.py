@@ -134,8 +134,6 @@ class FakeDate(with_metaclass(FakeDateMeta, real_date)):
 
     def __add__(self, other):
         result = real_date.__add__(self, other)
-        if result is NotImplemented:
-            return result
         return date_to_fakedate(result)
 
     def __sub__(self, other):

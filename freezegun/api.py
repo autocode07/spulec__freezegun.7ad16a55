@@ -210,10 +210,6 @@ class FakeDatetime(with_metaclass(FakeDatetimeMeta, real_datetime, FakeDate)):
         return date_to_fakedate(self)
 
     @classmethod
-    def today(cls):
-        return cls.now(tz=None)
-
-    @classmethod
     def utcnow(cls):
         result = cls._time_to_freeze() or real_datetime.utcnow()
         return datetime_to_fakedatetime(result)

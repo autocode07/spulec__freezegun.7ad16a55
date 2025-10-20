@@ -235,10 +235,13 @@ def convert_to_timezone_naive(time_to_freeze):
     """
     Converts a potentially timezone-aware datetime to be a naive UTC datetime
     """
-    if time_to_freeze.tzinfo:
-        time_to_freeze -= time_to_freeze.utcoffset()
-        time_to_freeze = time_to_freeze.replace(tzinfo=None)
-    return time_to_freeze
+    if time_to_freeze.tzinfo is not None:
+        # Convert timezone-aware datetime to UTC and make it naive
+        utc_time = time_to_freeze.utctimetuple()
+        return datetime.datetime(*utc_time[:6])
+    else:
+        # Already naive, assume it's UTC
+        return time_to_freeze
 
 
 def pickle_fake_date(datetime_):
